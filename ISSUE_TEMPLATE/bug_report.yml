@@ -1,0 +1,64 @@
+name: 🐞 Bug Report
+description: Report something broken in Bob Environmental
+title: "[Bug]: "
+labels: ["type:bug"]
+body:
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: P0 = data loss/corruption/crash on core flow. P1 = broken but workaround exists. P2 = cosmetic. P3 = backlog.
+      options:
+        - P0
+        - P1
+        - P2
+        - P3
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - watchOS
+        - iOS
+        - Sync
+        - Python/Analysis
+        - Backend-API
+        - Marketing
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: What did you do, step by step?
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-actual
+    attributes:
+      label: Expected vs actual behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: root-cause
+    attributes:
+      label: Root cause (fill in once known)
+    validations:
+      required: false
+
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification (how the fix was confirmed)
+    validations:
+      required: false
